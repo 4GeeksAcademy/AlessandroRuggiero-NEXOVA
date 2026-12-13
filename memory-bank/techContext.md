@@ -12,6 +12,14 @@ El briefing de la empresa describe un conjunto de herramientas tecnológicas des
 
 El briefing indica que no hay telemetría ni logging centralizados, que la visibilidad operativa es limitada y que los despliegues son manuales. No documenta las API, los formatos de datos, el alojamiento, las bases de datos, la gestión de identidades ni los mecanismos de integración de los sistemas actuales.
 
+## Tecnologías del proyecto actual
+
+- **Web pública:** HTML, CSS, JavaScript y Tailwind CSS mediante CDN. El formulario valida localmente, sin enviar ni persistir los datos.
+- **Gestor interno de candidaturas:** Next.js 16.5.1, React 19.3.1, TypeScript, Tailwind CSS y Fetch; utiliza una API externa de 4Geeks.
+- **Utilidades de selección:** TypeScript en `src/`, en la raíz del proyecto.
+
+Todavía no existe un backend propio, no se ha definido una base de datos para el proyecto y no se ha observado un sistema de autenticación implementado.
+
 ## Capacidades técnicas solicitadas en el contexto de negocio
 
 - Puntuación y clasificación de CV, y búsqueda semántica sobre los datos de candidatos.
@@ -28,19 +36,20 @@ Estas son necesidades de negocio descritas, no evidencia de que las capacidades 
 
 ## Organización prevista de las aplicaciones
 
-Estas rutas definen dónde debe vivir el código de producto cuando se desarrollen las aplicaciones. No significan que las aplicaciones estén implementadas.
+Estas rutas describen la organización prevista y el estado observado de las aplicaciones.
 
 | Ruta | Responsabilidad prevista | Estado comprobado |
 | --- | --- | --- |
-| `/uis` | Proyectos frontend de Nexova. | Existe; contiene documentación README. |
-| `/uis/website` | Sitio web corporativo público, con entrada en `/` y marca y contenido alineados con [`CONTEXT.md`](../CONTEXT.md). | No existe todavía. El README de `uis/` lo identifica como proyecto previsto. |
+| `/uis` | Proyectos frontend de Nexova. | Existe; contiene el sitio web público y el gestor de candidaturas. |
+| `/uis/website` | Sitio web corporativo público, con entrada en `/` y marca y contenido alineados con [`CONTEXT.md`](../CONTEXT.md). | Existe una web pública con formulario de validación local y sin persistencia. |
 | `/uis/backoffice` | Aplicación interna, separada del sitio público, con layout propio y entrada en `/`. | No existe todavía. El README de `uis/` la identifica como proyecto previsto. |
+| `/uis/talent-pipeline-tracker` | Gestor interno de candidaturas. | Existe y consume una API externa de 4Geeks. |
 | `/services` | APIs y servicios backend. | Existe; contiene documentación README, pero no se observaron subcarpetas de servicios concretos. |
 
-Antes de desarrollar aplicaciones en estas rutas, deben seguirse los README e instrucciones disponibles en cada ubicación. Se debe respetar el contenido existente, no duplicar estructuras y no crear un segundo árbol de frontend o API en otra ubicación. La comprobación actual refleja que existen los directorios padre y su documentación, no aplicaciones funcionales.
+Antes de desarrollar aplicaciones en estas rutas, deben seguirse los README e instrucciones disponibles en cada ubicación. Se debe respetar el contenido existente, no duplicar estructuras y no crear un segundo árbol de frontend o API en otra ubicación.
 
 ## Estado de decisiones y restricciones
 
 - **Confirmado:** las herramientas actuales de la empresa están fragmentadas; la búsqueda de candidatos se describe como manual; el flujo de selección propuesto utiliza criterios del puesto y perfiles de candidatos.
-- **No especificado:** arquitectura de la aplicación, lenguajes o frameworks para la solución de Nexova, base de datos o almacén vectorial, modelo o proveedor, alojamiento, autenticación, integraciones, método de evaluación ni estrategia de despliegue.
+- **No especificado:** arquitectura y tecnologías del backend, base de datos o almacén vectorial, modelo o proveedor, alojamiento, autenticación, integraciones con los sistemas de la empresa, método de evaluación ni estrategia de despliegue.
 - **No especificado:** reglas de acceso, conservación, consentimiento, seguridad y privacidad para los CV y la información obtenida de LinkedIn. Son aspectos pendientes de diseño porque el caso de uso propuesto procesa información de candidatos; aquí no se presupone ninguna política.

@@ -2,7 +2,20 @@
 
 ## Estado observado
 
-En los archivos revisados hay contexto de negocio y necesidades propuestas para todas las áreas, además de una idea personal centrada en selección de talento y RR. HH. No se encontró una implementación funcional de una solución Nexova, ni evidencia de que las propuestas del briefing hayan sido aprobadas como alcance de desarrollo.
+En los archivos revisados hay contexto de negocio y necesidades propuestas para todas las áreas, además de una idea personal centrada en selección de talento y RR. HH. Existen interfaces y utilidades desarrolladas, pero no hay evidencia de que todas las propuestas del briefing hayan sido aprobadas como alcance de desarrollo.
+
+## Desarrollo actual
+
+**Desarrollado:**
+
+- Web corporativa pública con formulario de validación local, sin envío ni persistencia.
+- Gestor interno de candidaturas conectado a una API externa de 4Geeks.
+- Utilidades TypeScript para selección de candidatos.
+
+**Pendiente:**
+
+- Diseñar e implementar un backend propio.
+- Conectar el formulario público a un sistema que reciba y conserve sus datos, si se confirma ese alcance.
 
 ## Resumen por área
 
@@ -17,7 +30,7 @@ En los archivos revisados hay contexto de negocio y necesidades propuestas para 
 
 ## Próximos pasos inferidos, no confirmados
 
-1. Concretar si el primer alcance será selección de talento, dado que es el foco más desarrollado en la idea personal.
+1. Concretar el alcance siguiente para selección de talento, dado que es el foco más desarrollado en la idea personal.
 2. Definir el flujo, criterios de evaluación y salida esperada para el análisis de CV.
 3. Acordar fuentes de datos y reglas de acceso, privacidad y retención para datos de candidatos.
 4. Elegir arquitectura e integraciones después de validar el alcance.

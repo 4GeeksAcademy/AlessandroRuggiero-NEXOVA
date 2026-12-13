@@ -42,13 +42,13 @@
 
 | Requisito | Especificación |
 |---|---|
-| **Framework** | Next.js 15 con App Router |
+| **Framework** | Next.js 16.5.1 con App Router |
 | **Lenguaje** | React + TypeScript |
 | **Gestión de estado** | Hooks de React (useState, useContext, useCallback, useReducer) |
 | **API** | REST con Fetch API nativo o wrapper personalizado |
 | **Comunicación** | Peticiones asíncronas con async/await |
 | **Styling** | Tailwind CSS (compilado en build, no CDN) |
-| **Formularios** | Validación con Zod + React Hook Form |
+| **Formularios** | Validación con React y TypeScript |
 | **Tipos** | TypeScript strict (sin `any`) |
 | **Navegación** | Sin recargas de página completa |
 | **Feedback** | Estados de carga, éxito y error con spinners y mensajes |
