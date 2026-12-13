@@ -3,6 +3,8 @@ Descripción de la empresa
 
 Nexova Solutions es una empresa de consultoría de recursos humanos y adquisición de talento fundada en 2011, con sede en Valencia, España, y una oficina de expansión en Miami, Florida. Cuenta con 120 empleados y genera aproximadamente 8 millones de dólares de ingresos anuales en tres líneas de negocio: selección de directivos y mandos intermedios, externalización de equipos de atención al cliente para empresas tecnológicas y formación corporativa en habilidades interpersonales y liderazgo.
 
+**Datos pendientes de confirmación:** este documento menciona a Megan Clarke y a Marcos Ibáñez como responsables de ventas. También atribuye doce años de experiencia a la empresa; esa cifra puede estar desactualizada.
+
 Los clientes de Nexova son empresas medianas —principalmente de tecnología, comercio minorista y servicios financieros— que han decidido externalizar parte o la totalidad de la gestión de talento. Acuden a Nexova porque encontrar a las personas adecuadas, formarlas y mantener su compromiso es difícil, y Nexova lleva doce años desarrollando la experiencia necesaria para hacerlo bien.
 
 ## Organización de la empresa
