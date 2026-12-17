@@ -2,15 +2,17 @@
 
 **Estado: propuesta para revisión; no implementada ni aprobada.**
 
+> **Nota de contexto:** las afirmaciones sobre la ausencia de un backend en la propuesta siguiente describen el estado al redactarla. Actualmente existe `services/api/` para el análisis de incidencias CSV y `uis/backoffice/` consume esa API. Ese desarrollo no aprueba ni implementa la arquitectura de selección de talento que propone este documento.
+
 ## Contexto
 
-La web pública valida el formulario localmente sin persistirlo. El gestor interno consulta una API externa de 4Geeks. Existen utilidades TypeScript de selección, pero no un backend propio ni una base de datos definida. Fuentes: [contexto tecnológico](../memory-bank/techContext.md) y [progreso](../memory-bank/progress.md).
+En el contexto original de esta propuesta, la web pública validaba el formulario localmente sin persistirlo, el gestor interno consultaba una API externa de 4Geeks y existían utilidades TypeScript de selección, pero no un backend propio ni una base de datos definida para esos flujos. Fuentes del estado actual: [contexto tecnológico](../memory-bank/techContext.md) y [progreso](../memory-bank/progress.md).
 
 ## Patrón elegido
 
 **Monolito modular con FastAPI**, organizado por dominios y con separación interna entre HTTP, lógica de negocio y acceso a datos.
 
-Un monolito modular es una única aplicación backend cuyos componentes se organizan por responsabilidades de negocio. Nexova todavía no tiene backend propio ni una base de datos definida, y necesita centralizar progresivamente sus procesos y conectar sus dos interfaces. Una sola aplicación permite empezar de forma sencilla, mientras que los módulos facilitan localizar cambios y mantener cada responsabilidad separada. Se propone comenzar por selección e incorporar otros dominios cuando sus necesidades se aprueben, sin asumir desde el inicio la complejidad operativa de los microservicios.
+Un monolito modular es una única aplicación backend cuyos componentes se organizan por responsabilidades de negocio. La propuesta original partía de que Nexova todavía no tenía un backend propio ni una base de datos definida para los flujos de selección, y planteaba centralizar progresivamente sus procesos y conectar sus dos interfaces. Una sola aplicación permite empezar de forma sencilla, mientras que los módulos facilitan localizar cambios y mantener cada responsabilidad separada. Se propone comenzar por selección e incorporar otros dominios cuando sus necesidades se aprueben, sin asumir desde el inicio la complejidad operativa de los microservicios.
 
 - **Capas sin dominios:** separarían responsabilidades técnicas, pero podrían concentrar reglas de distintas áreas en archivos comunes.
 - **MVC:** útil para interfaces renderizadas en servidor; no aporta una ventaja clara para una API que sirve a dos frontends independientes.

@@ -49,13 +49,14 @@ Estás construyendo **una sola empresa** a lo largo de muchos hitos y proyectos.
 
 ---
 
-## Estado actual de la plantilla
+## Estado actual del proyecto Nexova
 
-> 💡 Actualmente el repositorio ofrece solo una **estructura base de carpetas y documentación**. Todavía no incluye aplicaciones ejecutables ni scripts globales en la raíz.
+> 💡 Este checkout conserva la estructura de plantilla del monorepo, pero ya contiene aplicaciones y un servicio del proyecto:
 >
-> - `CONTEXT.md` es un placeholder y debe sustituirse por el contexto de la empresa asignada.
-> - No existe todavía un `AGENTS.md` en la raíz.
-> - Existe metadata del paquete compartido en `packages/shared/package.json` (`@repo/shared-types`), pero aún no hay runner de workspace en raíz.
+> - Web pública en `uis/website/`.
+> - Backoffice de análisis de incidencias CSV en `uis/backoffice/`.
+> - API FastAPI para el analizador en `services/api/`.
+> - No hay un runner global de workspace ni una configuración confirmada de servido o despliegue en la raíz.
 
 ---
 

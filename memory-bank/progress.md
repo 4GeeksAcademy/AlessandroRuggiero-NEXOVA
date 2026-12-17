@@ -9,13 +9,22 @@ En los archivos revisados hay contexto de negocio y necesidades propuestas para 
 **Desarrollado:**
 
 - Web corporativa pública con formulario de validación local, sin envío ni persistencia.
+- Backoffice interno de análisis de incidencias CSV en `uis/backoffice/`, implementado con HTML5, CSS3 y JavaScript vanilla.
+- API FastAPI en `services/api/`, con análisis CSV, validación y exportación de métricas agregadas.
 - Gestor interno de candidaturas conectado a una API externa de 4Geeks.
 - Utilidades TypeScript para selección de candidatos.
 
 **Pendiente:**
 
-- Diseñar e implementar un backend propio.
 - Conectar el formulario público a un sistema que reciba y conserve sus datos, si se confirma ese alcance.
+- Definir e implementar backend para otros dominios de negocio cuando se apruebe su alcance.
+- Confirmar despliegue y raíz de servido para la web pública, el Backoffice y la API.
+
+## Analizador CSV
+
+- Las fases 1 a 8 del frontend están completadas. Se realizaron pruebas de análisis y exportación desde el Backoffice; no se ha confirmado una suite automatizada para este flujo.
+- La web pública enlaza al Backoffice mediante «Acceso interno» en los footers de Inicio y Talento, usando la ruta relativa `../backoffice/index.html`.
+- El acceso no implementa autenticación ni autorización; es una decisión para la demostración educativa de 4Geeks. El enlace no constituye protección. Antes de producción con datos reales o sensibles, se deben evaluar controles de acceso.
 
 ## Resumen por área
 

@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Analytics — Nexova</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#0b1220',
+        'deep-blue': '#14243a',
+        'teal': '#0d9488',
+        'teal-ink': '#0f766e',
+        'mint': '#5eead4',
+        'cloud': '#f4f7fb',
+        'slate': '#526176',
+        'line': '#dce4ec',
+        'white': '#ffffff',
+        'teal-tint': '#F2FFFC',
+        'teal-container': '#E6F4F0',
+        'deep-blue-tint': '#EBF1FF',
+        'slate-soft': '#69788E',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'error': '#BA1A1A',
+        'error-container': '#FFEDEA',
+        'light-primary': '#0f766e',
+        'light-on-primary': '#ffffff',
+        'light-secondary': '#14243a',
+        'light-on-secondary': '#ffffff',
+        'light-surface': '#ffffff',
+        'light-on-surface': '#0b1220',
+        'light-surface-canvas': '#f4f7fb',
+        'light-on-surface-muted': '#526176',
+        'light-outline': '#dce4ec',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-cloud text-midnight font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 1. Navegación -->
+    <header class="bg-white border-b border-line sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="h-16 flex items-center justify-between gap-gutter-md">
+          <!-- Logotipo Nexova -->
+          <a href="#inicio" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="7" fill="#14243a"></rect>
+              <path d="M8.5 19.5V8.5L19.5 19.5V8.5" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-midnight tracking-tight" data-design-text-token="headline-md">Nexova</span>
+          </a>
+
+          <!-- Enlaces de navegación (Desktop) -->
+          <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl h-full">
+            <a href="#inicio" class="h-full inline-flex items-center font-body text-body-md text-slate hover:text-midnight transition-colors duration-state-change ease-state-change border-b-2 border-transparent">
+              <span data-design-text-token="body-md">Inicio</span>
+            </a>
+            <a href="#talento" class="h-full inline-flex items-center font-body text-body-md text-slate hover:text-midnight transition-colors duration-state-change ease-state-change border-b-2 border-transparent">
+              <span data-design-text-token="body-md">Talento</span>
+            </a>
+            <a href="#incident-analytics" aria-current="page" class="h-full inline-flex items-center gap-2 font-body text-label-lg text-teal-ink border-b-2 border-teal">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg">Incident Analytics</span>
+            </a>
+          </nav>
+
+          <!-- Botón menú móvil -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-white border border-line text-midnight hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Menú móvil desplegable -->
+        <nav id="mobile-nav" aria-label="Navegación móvil" hidden class="md:hidden border-t border-line py-gutter-sm flex flex-col gap-1">
+          <a href="#inicio" class="px-gutter-sm py-2 rounded font-body text-body-md text-slate hover:bg-cloud hover:text-midnight">
+            <span data-design-text-token="body-md">Inicio</span>
+          </a>
+          <a href="#talento" class="px-gutter-sm py-2 rounded font-body text-body-md text-slate hover:bg-cloud hover:text-midnight">
+            <span data-design-text-token="body-md">Talento</span>
+          </a>
+          <a href="#incident-analytics" aria-current="page" class="px-gutter-sm py-2 rounded bg-teal-container font-body text-label-lg text-teal-ink flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Incident Analytics</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 w-full max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- 2. Encabezado del dashboard + 8. Exportación -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col items-start gap-gutter-sm">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-teal-container text-teal-ink font-body text-label-md uppercase tracking-wider">
+            <span data-design-text-token="label-md">CSV ANALYSIS</span>
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-midnight text-balance">Incident Analytics</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-slate text-pretty max-w-prose">Analiza, supervisa y comprende las incidencias de soporte de Nexova.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <button id="export-csv-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-white border border-line text-midnight font-body text-label-lg hover:bg-cloud hover:border-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm">
+            <span class="material-symbols-outlined text-body-lg text-teal-ink" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Download Analysis CSV</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Aviso discreto de exportación -->
+      <div id="export-feedback" hidden role="status" class="bg-teal-container border border-line rounded px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-2 text-teal-ink">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Reporte CSV de análisis preparado para descarga.</span>
+        </div>
+        <button id="dismiss-export-btn" type="button" class="font-body text-label-md text-teal-ink hover:underline">Cerrar</button>
+      </div>
+
+      <!-- 3. Zona de carga del CSV -->
+      <section aria-label="Carga de archivo CSV">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-white border border-line rounded-md p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div id="csv-dropzone" class="border border-dashed border-line rounded-md bg-cloud p-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-white border border-line flex items-center justify-center text-teal-ink shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-sm text-midnight" data-design-text-token="headline-sm">Upload your incidents file</h2>
+                <p class="font-body text-body-md text-slate" data-design-text-token="body-md">Arrastra tu archivo CSV aquí o selecciónalo desde tu dispositivo.</p>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Formatos permitidos: CSV</p>
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              <input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden" aria-label="Seleccionar archivo CSV">
+              <!-- COMPONENT: button-with-icon -->
+              <button id="select-file-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-teal-ink text-white font-body text-label-lg hover:bg-deep-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-lg">Seleccionar archivo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Estado visual: archivo seleccionado y archivo listo para analizar -->
+          <div id="file-status-bar" class="bg-teal-tint border border-line rounded px-gutter-md py-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-teal-ink shrink-0" aria-hidden="true">task</span>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="font-body text-label-lg text-midnight" id="selected-file-name" data-design-text-token="label-lg">nexova_support_incidents.csv</span>
+                <span class="font-body text-body-sm text-slate tabular-nums" id="selected-file-meta" data-design-text-token="body-sm">Archivo seleccionado · 100 registros detectados</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm self-start sm:self-center">
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-container text-teal-ink font-body text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">Archivo listo para analizar</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Resumen general (4 tarjetas de métricas) -->
+      <section aria-label="Resumen general">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
+          <!-- Total Records -->
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Total Records</h3>
+              <span class="w-8 h-8 rounded bg-cloud flex items-center justify-center text-deep-blue shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dataset</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-display-lg-mobile md:text-display-lg text-midnight tabular-nums" data-design-text-token="display-lg">100</p>
+              <span class="font-body text-body-sm text-slate" data-design-text-token="body-sm">filas CSV</span>
+            </div>
+          </article>
+
+          <!-- Valid Records -->
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Valid Records</h3>
+              <span class="w-8 h-8 rounded bg-teal-container flex items-center justify-center text-teal-ink shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-display-lg-mobile md:text-display-lg text-midnight tabular-nums" data-design-text-token="display-lg">96</p>
+              <span class="font-body text-label-md text-teal-ink tabular-nums" data-design-text-token="label-md">96.0% válidos</span>
+            </div>
+          </article>
+
+          <!-- Invalid Records -->
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Invalid Records</h3>
+              <span class="w-8 h-8 rounded bg-warning-container flex items-center justify-center text-warning shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">warning</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-display-lg-mobile md:text-display-lg text-midnight tabular-nums" data-design-text-token="display-lg">4</p>
+              <span class="font-body text-label-md text-warning tabular-nums" data-design-text-token="label-md">4.0% excluidos</span>
+            </div>
+          </article>
+
+          <!-- Average Satisfaction -->
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="elevated" class="bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Average Satisfaction</h3>
+              <span class="w-8 h-8 rounded bg-teal-container flex items-center justify-center text-teal-ink shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">star</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-display-lg-mobile md:text-display-lg text-midnight tabular-nums" data-design-text-token="display-lg">3.84 <span class="font-body text-body-lg text-slate font-normal">/ 5</span></p>
+              <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">63 valorados</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Distribución de incidencias -->
+      <section aria-label="Distribución de incidencias" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md md:gap-gutter-lg items-stretch">
+        <!-- Incidents by Category -->
+        <article data-component-id="card-panel-wide" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-midnight" data-design-text-token="headline-md">Incidents by Category</h2>
+              <p class="font-body text-body-sm text-slate mt-0.5" data-design-text-token="body-sm">Distribución sobre 96 registros válidos</p>
+            </div>
+            <span class="font-body text-label-md text-slate tabular-nums shrink-0" data-design-text-token="label-md">Total: 96</span>
+          </header>
+
+          <!-- Gráfico de barras horizontales -->
+          <div class="flex flex-col gap-gutter-md" role="img" aria-label="Gráfico de barras de incidencias por categoría">
+            <!-- TECHNICAL: 34 (35.4%) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">TECHNICAL</span>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">34</strong> (35.4%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-cloud overflow-hidden">
+                <div class="h-full rounded-full bg-teal" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- BILLING: 22 (22.9%) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">BILLING</span>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">22</strong> (22.9%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-cloud overflow-hidden">
+                <div class="h-full rounded-full bg-deep-blue" style="width: 64.7%;"></div>
+              </div>
+            </div>
+
+            <!-- ACCESS: 18 (18.8%) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">ACCESS</span>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">18</strong> (18.8%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-cloud overflow-hidden">
+                <div class="h-full rounded-full bg-teal-ink" style="width: 52.9%;"></div>
+              </div>
+            </div>
+
+            <!-- HR_QUERY: 13 (13.5%) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">HR_QUERY</span>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">13</strong> (13.5%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-cloud overflow-hidden">
+                <div class="h-full rounded-full bg-slate" style="width: 38.2%;"></div>
+              </div>
+            </div>
+
+            <!-- COMPLAINT: 9 (9.4%) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">COMPLAINT</span>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">9</strong> (9.4%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-cloud overflow-hidden">
+                <div class="h-full rounded-full bg-mint" style="width: 26.5%;"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Incidents by Status -->
+        <article data-component-id="card-panel-side" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-midnight" data-design-text-token="headline-md">Incidents by Status</h2>
+              <p class="font-body text-body-sm text-slate mt-0.5" data-design-text-token="body-sm">Estado actual de resolución</p>
+            </div>
+            <span class="font-body text-label-md text-slate tabular-nums shrink-0" data-design-text-token="label-md">96 válidos</span>
+          </header>
+
+          <!-- Gráfico Donut SVG + Leyenda -->
+          <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center gap-gutter-lg">
+            <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" role="img" aria-label="Gráfico donut de incidencias por estado: 64 cerradas, 24 abiertas, 8 descartadas">
+                <!-- Background ring -->
+                <circle cx="80" cy="80" r="58" fill="none" stroke="#f4f7fb" stroke-width="20"></circle>
+                <!-- CLOSED: 64/96 = 66.67% of 364.42 = 242.95 -->
+                <circle cx="80" cy="80" r="58" fill="none" stroke="#0d9488" stroke-width="20" stroke-dasharray="242.95 364.42" stroke-dashoffset="0"></circle>
+                <!-- OPEN: 24/96 = 25.00% of 364.42 = 91.11 -->
+                <circle cx="80" cy="80" r="58" fill="none" stroke="#14243a" stroke-width="20" stroke-dasharray="91.11 364.42" stroke-dashoffset="-242.95"></circle>
+                <!-- DISCARDED: 8/96 = 8.33% of 364.42 = 30.36 -->
+                <circle cx="80" cy="80" r="58" fill="none" stroke="#526176" stroke-width="20" stroke-dasharray="30.36 364.42" stroke-dashoffset="-334.06"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="font-headline text-headline-lg text-midnight tabular-nums" data-design-text-token="headline-lg">96</span>
+                <span class="font-body text-label-md text-slate" data-design-text-token="label-md">Incidencias</span>
+              </div>
+            </div>
+
+            <div class="w-full flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2 py-1.5 border-b border-line">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">CLOSED</span>
+                </div>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">64</strong> (66.7%)</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-1.5 border-b border-line">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-deep-blue shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">OPEN</span>
+                </div>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">24</strong> (25.0%)</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-label-md text-midnight" data-design-text-token="label-md">DISCARDED</span>
+                </div>
+                <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm"><strong class="text-midnight font-semibold">8</strong> (8.3%)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. Customer Satisfaction & 7. Validación de registros (Data Quality) -->
+      <section aria-label="Satisfacción del cliente y calidad de datos" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md md:gap-gutter-lg items-stretch">
+        <!-- Customer Satisfaction -->
+        <article data-component-id="card-panel-wide" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-midnight" data-design-text-token="headline-md">Customer Satisfaction</h2>
+              <p class="font-body text-body-sm text-slate mt-0.5" data-design-text-token="body-sm">Distribución de puntuaciones de 1 a 5 en tickets cerrados</p>
+            </div>
+            <div class="flex items-center gap-2 bg-cloud border border-line rounded px-3 py-1.5 self-start sm:self-center">
+             <span class="material-symbols-outlined text-body-lg text-teal-ink" aria-hidden="true">star</span>
+              <span class="font-headline text-headline-sm text-midnight tabular-nums" data-design-text-token="headline-sm">3.84 / 5</span>
+            </div>
+          </header>
+
+          <!-- Gráfico de barras de puntuaciones 1 a 5 -->
+          <div class="grid grid-cols-5 gap-gutter-sm md:gap-gutter-md items-end pt-gutter-sm" role="img" aria-label="Gráfico de barras de distribución de satisfacción del 1 al 5">
+            <!-- Score 1: 3 -->
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-body text-label-md text-midnight tabular-nums" data-design-text-token="label-md">3</span>
+              <div class="w-full h-36 bg-cloud rounded flex items-end overflow-hidden p-1">
+                <div class="w-full bg-slate rounded-sm" style="height: 14%;"></div>
+              </div>
+              <span class="font-body text-label-md text-slate tabular-nums" data-design-text-token="label-md">1 ★</span>
+            </div>
+
+            <!-- Score 2: 6 -->
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-body text-label-md text-midnight tabular-nums" data-design-text-token="label-md">6</span>
+              <div class="w-full h-36 bg-cloud rounded flex items-end overflow-hidden p-1">
+                <div class="w-full bg-slate rounded-sm" style="height: 27%;"></div>
+              </div>
+              <span class="font-body text-label-md text-slate tabular-nums" data-design-text-token="label-md">2 ★</span>
+            </div>
+
+            <!-- Score 3: 11 -->
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-body text-label-md text-midnight tabular-nums" data-design-text-token="label-md">11</span>
+              <div class="w-full h-36 bg-cloud rounded flex items-end overflow-hidden p-1">
+                <div class="w-full bg-deep-blue rounded-sm" style="height: 50%;"></div>
+              </div>
+              <span class="font-body text-label-md text-slate tabular-nums" data-design-text-token="label-md">3 ★</span>
+            </div>
+
+            <!-- Score 4: 21 -->
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-body text-label-md text-midnight tabular-nums" data-design-text-token="label-md">21</span>
+              <div class="w-full h-36 bg-cloud rounded flex items-end overflow-hidden p-1">
+                <div class="w-full bg-teal-ink rounded-sm" style="height: 95%;"></div>
+              </div>
+              <span class="font-body text-label-md text-slate tabular-nums" data-design-text-token="label-md">4 ★</span>
+            </div>
+
+            <!-- Score 5: 22 -->
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-body text-label-md text-midnight tabular-nums" data-design-text-token="label-md">22</span>
+              <div class="w-full h-36 bg-cloud rounded flex items-end overflow-hidden p-1">
+                <div class="w-full bg-teal rounded-sm" style="height: 100%;"></div>
+              </div>
+              <span class="font-body text-label-md text-slate tabular-nums" data-design-text-token="label-md">5 ★</span>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-line flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Base de cálculo: 63 tickets cerrados con puntuación válida</span>
+            <span class="font-body text-label-md text-teal-ink tabular-nums" data-design-text-token="label-md">68.3% ≥ 4 ★</span>
+          </footer>
+        </article>
+
+        <!-- 7. Validación de registros: Data Quality -->
+        <article data-component-id="card-panel-side" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-white border border-line rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-midnight" data-design-text-token="headline-md">Data Quality</h2>
+                <p class="font-body text-body-sm text-slate mt-0.5" data-design-text-token="body-sm">Validación de integridad del archivo CSV</p>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-warning font-body text-label-md shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">4 inválidos</span>
+              </span>
+            </header>
+
+            <!-- Aviso discreto -->
+            <div class="bg-cloud border border-line rounded p-gutter-sm flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-body-lg text-warning shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm text-midnight" data-design-text-token="body-sm">
+                Se detectaron <strong>4 registros inválidos</strong> excluidos de las métricas. No se muestran correos ni datos personales.
+              </p>
+            </div>
+
+            <!-- Desglose de motivos -->
+            <ul class="flex flex-col divide-y divide-line" aria-label="Desglose de motivos de registros inválidos">
+              <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-midnight" data-design-text-token="body-md">Missing client company</span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-cloud border border-line text-midnight font-body text-label-md tabular-nums shrink-0">
+                  <span data-design-text-token="label-md">1</span>
+                </span>
+              </li>
+
+              <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-midnight" data-design-text-token="body-md">Invalid or missing category</span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-cloud border border-line text-midnight font-body text-label-md tabular-nums shrink-0">
+                  <span data-design-text-token="label-md">1</span>
+                </span>
+              </li>
+
+              <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-midnight" data-design-text-token="body-md">Invalid or missing email</span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-cloud border border-line text-midnight font-body text-label-md tabular-nums shrink-0">
+                  <span data-design-text-token="label-md">1</span>
+                </span>
+              </li>
+
+              <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-midnight" data-design-text-token="body-md">Closed ticket without satisfaction score</span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-cloud border border-line text-midnight font-body text-label-md tabular-nums shrink-0">
+                  <span data-design-text-token="label-md">1</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-line flex items-center gap-2 text-slate">
+            <span class="material-symbols-outlined text-body-md text-teal-ink" aria-hidden="true">shield</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Privacidad protegida · Solo resumen agregado</span>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var selectFileBtn = document.getElementById('select-file-btn');
+      var fileInput = document.getElementById('csv-file-input');
+      var dropzone = document.getElementById('csv-dropzone');
+      var fileNameEl = document.getElementById('selected-file-name');
+      var fileMetaEl = document.getElementById('selected-file-meta');
+
+      function handleSelectedFile(file) {
+        if (!file) return;
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileMetaEl) {
+          var kb = Math.max(1, Math.round(file.size / 1024));
+          fileMetaEl.textContent = 'Archivo seleccionado · ' + kb + ' KB · Validado';
+        }
+      }
+
+      if (selectFileBtn && fileInput) {
+        selectFileBtn.addEventListener('click', function () {
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) {
+            handleSelectedFile(e.target.files[0]);
+          }
+        });
+      }
+
+      if (dropzone) {
+        dropzone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropzone.classList.add('border-teal', 'bg-teal-tint');
+        });
+        dropzone.addEventListener('dragleave', function () {
+          dropzone.classList.remove('border-teal', 'bg-teal-tint');
+        });
+        dropzone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('border-teal', 'bg-teal-tint');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleSelectedFile(e.dataTransfer.files[0]);
+          }
+        });
+      }
+
+      var exportBtn = document.getElementById('export-csv-btn');
+      var exportFeedback = document.getElementById('export-feedback');
+      var dismissExportBtn = document.getElementById('dismiss-export-btn');
+
+      if (exportBtn && exportFeedback) {
+        exportBtn.addEventListener('click', function () {
+          exportFeedback.removeAttribute('hidden');
+        });
+      }
+      if (dismissExportBtn && exportFeedback) {
+        dismissExportBtn.addEventListener('click', function () {
+          exportFeedback.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
