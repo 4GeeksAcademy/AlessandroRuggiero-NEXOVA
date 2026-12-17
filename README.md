@@ -49,13 +49,14 @@ You are building **one company** across many milestones and projects. Each top-l
 
 ---
 
-## Current status of the template
+## Current status of the Nexova project
 
-> 💡 This repository currently provides a **base folder structure and documentation skeleton** only. It does not include runnable apps or global scripts yet.
+> 💡 This checkout retains the monorepo template structure, and now includes project applications and a service:
 >
-> - `CONTEXT.md` is a placeholder and must be replaced with your assigned company context.
-> - There is no root `AGENTS.md` yet.
-> - Shared package metadata exists in `packages/shared/package.json` (`@repo/shared-types`), but no workspace runner is configured at root.
+> - Public website in `uis/website/`.
+> - CSV incident analytics Backoffice in `uis/backoffice/`.
+> - FastAPI API for the analyzer in `services/api/`.
+> - There is no root workspace runner or confirmed serving/deployment configuration.
 
 ---
 

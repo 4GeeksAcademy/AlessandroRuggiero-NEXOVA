@@ -2,7 +2,29 @@
 
 ## Estado observado
 
-En los archivos revisados hay contexto de negocio y necesidades propuestas para todas las áreas, además de una idea personal centrada en selección de talento y RR. HH. No se encontró una implementación funcional de una solución Nexova, ni evidencia de que las propuestas del briefing hayan sido aprobadas como alcance de desarrollo.
+En los archivos revisados hay contexto de negocio y necesidades propuestas para todas las áreas, además de una idea personal centrada en selección de talento y RR. HH. Existen interfaces y utilidades desarrolladas, pero no hay evidencia de que todas las propuestas del briefing hayan sido aprobadas como alcance de desarrollo.
+
+## Desarrollo actual
+
+**Desarrollado:**
+
+- Web corporativa pública con formulario de validación local, sin envío ni persistencia.
+- Backoffice interno de análisis de incidencias CSV en `uis/backoffice/`, implementado con HTML5, CSS3 y JavaScript vanilla.
+- API FastAPI en `services/api/`, con análisis CSV, validación y exportación de métricas agregadas.
+- Gestor interno de candidaturas conectado a una API externa de 4Geeks.
+- Utilidades TypeScript para selección de candidatos.
+
+**Pendiente:**
+
+- Conectar el formulario público a un sistema que reciba y conserve sus datos, si se confirma ese alcance.
+- Definir e implementar backend para otros dominios de negocio cuando se apruebe su alcance.
+- Confirmar despliegue y raíz de servido para la web pública, el Backoffice y la API.
+
+## Analizador CSV
+
+- Las fases 1 a 8 del frontend están completadas. Se realizaron pruebas de análisis y exportación desde el Backoffice; no se ha confirmado una suite automatizada para este flujo.
+- La web pública enlaza al Backoffice mediante «Acceso interno» en los footers de Inicio y Talento, usando la ruta relativa `../backoffice/index.html`.
+- El acceso no implementa autenticación ni autorización; es una decisión para la demostración educativa de 4Geeks. El enlace no constituye protección. Antes de producción con datos reales o sensibles, se deben evaluar controles de acceso.
 
 ## Resumen por área
 
@@ -17,7 +39,7 @@ En los archivos revisados hay contexto de negocio y necesidades propuestas para 
 
 ## Próximos pasos inferidos, no confirmados
 
-1. Concretar si el primer alcance será selección de talento, dado que es el foco más desarrollado en la idea personal.
+1. Concretar el alcance siguiente para selección de talento, dado que es el foco más desarrollado en la idea personal.
 2. Definir el flujo, criterios de evaluación y salida esperada para el análisis de CV.
 3. Acordar fuentes de datos y reglas de acceso, privacidad y retención para datos de candidatos.
 4. Elegir arquitectura e integraciones después de validar el alcance.
