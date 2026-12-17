@@ -35,6 +35,7 @@ async def upload_incidents(request: Request, file: UploadFile = File(...)):
     return build_summary(results)
 
 
+@router.get("/results/export")
 @router.get("/results.csv")
 async def download_latest_results(request: Request):
     results = getattr(request.app.state, "latest_analysis", None)
